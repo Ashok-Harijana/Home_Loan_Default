@@ -1,101 +1,99 @@
-Project Overview – PRCP-1006: Home Loan Defaulter Prediction
-1. Project Approach
-The main objective of this project was to analyse customer and historical loan information and develop a machine learning model to predict the likelihood of loan default.
+# Home Loan Defaulter Prediction
 
-The project followed a structured data science approach:
-1. Data understanding: Examined all seven datasets to understand their structure, features, relationships, and target variable.
-2. Exploratory Data Analysis (EDA): Analysed customer characteristics, default distribution, missing values, numerical variables, and categorical variables.
-3. Data cleaning: Handled missing values, checked duplicates, corrected special values, and prepared the datasets for analysis.
-4. Feature engineering: Created additional features such as age, employment status, credit-to-income ratio, annuity-to-income ratio, and external credit score statistics.
-5. Historical data aggregation: Aggregated previous loan, credit card, bureau, POS cash, and installment payment information at customer level.
-6. Data preprocessing: Applied median imputation, categorical imputation, one-hot encoding, and feature scaling.
-7. Model development: Trained and evaluated multiple machine learning algorithms.
-8. Model evaluation: Compared model performance using accuracy, precision, recall, F1-score, ROC-AUC, and PR-AUC.
-9. Feature importance: Identified the most influential variables contributing to default prediction.
-10. Business recommendations: Suggested how the model could support credit risk assessment and lending decisions.
-2. Dataset Description
-The project used seven datasets from the Home Credit loan application data.
-Dataset	Description
-application_train.csv	Main dataset containing applicant information and the target variable.
-bureau.csv	Previous credits taken by customers from other financial institutions.
-bureau_balance.csv	Monthly balance information for previous bureau credits.
-POS_CASH_balance.csv	Monthly records of previous POS and cash loans.
-credit_card_balance.csv	Historical credit card balance and transaction information.
-previous_application.csv	Previous loan applications submitted by customers to Home Credit.
-installments_payments.csv	Previous installment repayment records, including payment delays and missed payments.
-Main dataset details:
-- Total applications: 307,511
-- Total original features: 122
-- Target variable: TARGET
-- 0 represents Non-Defaulter.
-- 1 represents Defaulter.
-Target distribution:
-- Non-Defaulters: 282,686 (91.93%)
-- Defaulters: 24,825 (8.07%)
-The dataset was imbalanced, with significantly fewer defaulters than non-defaulters. Therefore, special attention was given to class imbalance during model development and evaluation.
-3. Machine Learning Models Used
-Four machine learning algorithms were developed and evaluated.
+## Project Overview
 
-1. Logistic Regression
+This project focuses on analysing customer financial information and developing machine learning models to predict the likelihood of loan default.
 
-Used as a baseline classification model. It helped establish an initial benchmark for predicting loan default.
+The objective is to help financial institutions understand credit risk, identify important default indicators, and support better-informed lending decisions.
 
-2. Random Forest Classifier
+## Business Domain
+Banking and Financial Services
 
-An ensemble learning algorithm that combines multiple decision trees. It helped capture non-linear relationships and interactions between customer features.
+## Project Objectives
 
-3. Hist Gradient Boosting Classifier
+- Perform exploratory data analysis on customer and historical loan data.
+- Identify factors associated with loan default.
+- Perform data cleaning and feature engineering.
+- Combine historical financial information at customer level.
+- Build and compare multiple machine learning classification models.
+- Identify important features influencing model predictions.
+- Recommend a suitable model for further credit risk assessment.
 
-A boosting-based algorithm that builds decision trees sequentially to improve prediction performance.
+## Datasets
 
-4. XGBoost Classifier
+The project uses seven datasets:
 
-An advanced gradient boosting algorithm used as the final candidate model. It was trained with class imbalance handling and early stopping to improve predictive performance.
-Model Comparison
-The following results were obtained during model evaluation:
-Model	Accuracy	Precision	Recall	F1-score	ROC-AUC	PR-AUC
-Logistic Regression	70.12%	17.02%	69.69%	27.36%	76.69%	25.13%
-Random Forest	75.53%	18.76%	61.01%	28.70%	75.90%	24.23%
-Hist Gradient Boosting	72.71%	18.42%	69.41%	29.11%	77.92%	27.54%
-XGBoost	75.21%	19.47%	66.04%	30.07%	78.14%	27.65%
-XGBoost showed the strongest overall performance in the initial model comparison, achieving the highest F1-score, ROC-AUC, and PR-AUC.
-4. Threshold Tuning and Final XGBoost Results
-The default classification threshold of 0.50 was further optimised using a separate validation dataset.
+1. `application_train.csv`
+2. `bureau.csv`
+3. `bureau_balance.csv`
+4. `POS_CASH_balance.csv`
+5. `credit_card_balance.csv`
+6. `previous_application.csv`
+7. `installments_payments.csv`
 
-The threshold that maximised the validation F1-score was approximately 0.6218.
-Final tuned XGBoost results
-Metric	Test result
-Accuracy	84.14%
-Precision	24.84%
-Recall	47.63%
-F1-score	32.65%
-ROC-AUC	77.94%
-PR-AUC	27.24%
-Threshold tuning improved precision and F1-score, although recall decreased. This means the model became more selective when identifying potential defaulters.
-5. Important Features Identified
-Feature importance analysis using XGBoost identified the following important variables:
-Feature	Importance
-EXT_SOURCE_MEAN	0.03153
-BUREAU_CREDIT_MEAN missing indicator	0.01538
-EXT_SOURCE_MIN	0.01201
-EXT_SOURCE_MAX	0.01110
-CODE_GENDER_M	0.01109
-BUREAU_LOAN_COUNT missing indicator	0.01071
-Higher education	0.01008
-Pensioner income type	0.00939
-BUREAU_DEBT_MEAN missing indicator	0.00862
-EXT_SOURCE_3 missing indicator	0.00821
-The results suggest that external credit scores, previous credit information, repayment behaviour, and customer characteristics contribute to predicting loan default risk.
-6. Project Conclusions
-The project demonstrated how machine learning can be used to analyse customer financial information and predict potential loan default risk.
+The datasets contain customer application details, previous credit history, monthly account balances, previous loan applications, and repayment information.
 
-The main conclusions are:
-1. External credit scores were among the strongest predictors of loan default.
-2. Historical credit information and repayment behaviour provided useful information for risk assessment.
-3. Customer financial and demographic characteristics also contributed to the model's predictions.
-4. XGBoost achieved the strongest overall results among the initially compared models.
-5. Threshold tuning improved the final model's precision and F1-score.
-6. Feature importance analysis helped identify the factors most useful for predicting default risk.
-Final recommendation: XGBoost is recommended as the final candidate model for further validation and potential production use. Financial institutions can use its predictions to identify applications that may require additional assessment and support more informed credit risk decisions.
+## Technologies Used
 
-The model should support, not replace, human underwriting. Fairness testing, regulatory checks, and ongoing performance monitoring are necessary before real-world deployment.
+- Python
+- Pandas and NumPy
+- Matplotlib and Seaborn
+- Scikit-learn
+- XGBoost
+- Google Colab
+- Jupyter Notebook
+
+## Machine Learning Models
+
+The following classification algorithms were implemented:
+
+- Logistic Regression
+- Random Forest Classifier
+- Hist Gradient Boosting Classifier
+- XGBoost Classifier
+
+## Final Model Performance
+
+XGBoost was selected as the recommended candidate model after model comparison and classification threshold tuning.
+
+| Metric | Test Performance |
+|---|---:|
+| Accuracy | 84.14% |
+| Precision | 24.84% |
+| Recall | 47.63% |
+| F1-score | 32.65% |
+| ROC-AUC | 77.94% |
+| PR-AUC | 27.24% |
+
+The classification threshold was tuned to approximately 0.6218 using validation data.
+
+## Key Findings
+
+- External credit scores were among the most influential predictive features.
+- Previous credit history provided useful information for default prediction.
+- Repayment behaviour was an important indicator of credit risk.
+- Customer financial characteristics also contributed to model predictions.
+- Threshold tuning improved precision and F1-score.
+
+## Project Structure
+
+```text
+home-loan-defaulter-prediction/
+│
+├── HomeLoanDefaulterPrediction.ipynb
+├── README.md
+├── requirements.txt
+├── reports/
+└── images/
+```
+
+## Conclusion
+
+This project demonstrates how data analysis and machine learning can support loan default risk assessment. The XGBoost model can help financial institutions identify applications that may require additional review.
+
+The model is intended as a decision-support tool and should be combined with appropriate underwriting policies, fairness assessments, and human review.
+
+## Author
+
+Data Science Capstone Project – PRCP-1006
+
